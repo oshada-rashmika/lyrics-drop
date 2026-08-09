@@ -1,0 +1,47 @@
+{
+  "title": "Pitbull ft. Marc Anthony - Rain Over Me",
+  "audio": "audio/song1.mp3",
+  "offset": 60.0,
+  "lyrics": [
+    {
+      "start": 0.5,
+      "end": 4.2,
+      "text": "Girl, my body don't lie, I'm out of my mind"
+    },
+    {
+      "start": 4.5,
+      "end": 7.8,
+      "text": "Let it rain over me"
+    },
+    {
+      "start": 8.2,
+      "end": 11.9,
+      "text": "I'm rising so high, out of my mind"
+    },
+    {
+      "start": 12.2,
+      "end": 15.5,
+      "text": "So let it rain over me"
+    },
+    {
+      "start": 16.0,
+      "end": 19.5,
+      "text": "Ay-ay-ay, ay-ay-ay"
+    },
+    {
+      "start": 19.8,
+      "end": 23.0,
+      "text": "Let it rain over me"
+    },
+    {
+      "start": 23.5,
+      "end": 27.0,
+      "text": "Ay-ay-ay, ay-ay-ay"
+    },
+    {
+      "start": 27.3,
+      "end": 31.0,
+      "text": "Let it rain over me (woo!)"
+    }
+  ]
+}
