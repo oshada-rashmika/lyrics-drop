@@ -3,8 +3,10 @@ Audio player wrapper powered by Pygame with monotonic clock synchronization.
 """
 from pathlib import Path
 import time
-from typing import Optional
-import pygame
+try:
+    import pygame  # type: ignore
+except ImportError:
+    import pygame_ce as pygame  # type: ignore
 
 
 class AudioPlayer:
