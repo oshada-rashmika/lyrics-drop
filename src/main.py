@@ -98,10 +98,7 @@ def run_player(song_path: Path) -> None:
         panel_content = (
             f"[bold red]Audio file not found:[/bold red] [yellow]{song.audio_path}[/yellow]\n\n"
             f"[bold white]How to fix:[/bold white]\n"
-            f"1. Place your legally obtained audio file at: [cyan]{song.audio_path.relative_to(BASE_DIR)}[/cyan]\n"
-            f"2. Or test out-of-the-box right now by running:\n"
-            f"   [bold green]python -m src.generate_demo[/bold green]\n"
-            f"   [bold green]python -m src.main demo[/bold green]"
+            f"Place your local audio file at: [cyan]{song.audio_path.relative_to(BASE_DIR)}[/cyan]"
         )
         console.print(Panel(panel_content, title="[bold red]Missing Audio File[/bold red]", border_style="red"))
         sys.exit(1)
@@ -195,7 +192,7 @@ def main() -> None:
     if len(sys.argv) > 1:
         target_name = sys.argv[1].strip()
 
-        # Resolve direct target match (e.g., 'song1', 'demo', 'song1.json')
+        # Resolve direct target match (e.g., 'song1', 'song1.json')
         matched_path: Optional[Path] = None
         for p in available_song_files:
             if p.stem.lower() == target_name.lower() or p.name.lower() == target_name.lower():
@@ -221,7 +218,6 @@ def main() -> None:
     # Interactive Menu Selection
     if not available_song_files:
         console.print("[yellow]No song timing files found in songs/ directory.[/yellow]")
-        console.print("Run [bold green]python -m src.generate_demo[/bold green] to create a demo song!")
         sys.exit(0)
 
     selected_song_path = display_song_menu(available_song_files)

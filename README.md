@@ -37,26 +37,21 @@ pip install -r requirements.txt
 
 ---
 
-## 🚀 Quick Start & Demo
+## 🚀 Usage
 
-Test out the player immediately using the built-in synthetic audio demo generator:
+Launch the song player directly:
 
 ```bash
-# 1. Generate synthetic test audio & demo song config
-python -m src.generate_demo
+# Run song1 directly
+python -m src.main song1
 
-# 2. Run the demo song
-python -m src.main demo
-```
-
-You can also run the interactive song picker menu:
-```bash
+# Or open the interactive song library selector
 python -m src.main
 ```
 
 ---
 
-## 🎶 How to Add Your Own Songs
+## 🎶 How to Add Songs
 
 ### Step 1: Add Local Audio File
 Place your legally obtained audio file in the `audio/` directory:
@@ -70,7 +65,7 @@ Create a corresponding JSON file in `songs/song1.json`:
 ```json
 {
   "title": "Pitbull ft. Marc Anthony - Rain Over Me",
-  "audio": "../audio/song1.mp3",
+  "audio": "audio/song1.mp3",
   "offset": 60.0,
   "lyrics": [
     {
@@ -99,18 +94,12 @@ Create a corresponding JSON file in `songs/song1.json`:
 
 ### Explanation of JSON Timing Fields:
 - `title`: The display name of the track.
-- `audio`: Path to your local audio file relative to the `songs/` directory.
+- `audio`: Path to your local audio file relative to the project directory.
 - `offset`: Timestamp in seconds where the lyric section starts in the original audio file (e.g. `60.0` for 1:00).
 - `lyrics`: Array of objects containing:
   - `start`: Section-local start time in seconds (`0.0` represents the `offset` point).
   - `end`: Section-local end time in seconds.
   - `text`: Lyric line string to display.
-
-### Step 3: Play Your Song
-Launch directly by song name:
-```bash
-python -m src.main song1
-```
 
 ---
 
@@ -165,17 +154,16 @@ The engine automatically calculates `char_delay = (line_duration * 0.85) / char_
 ```text
 terminal-lyrics-player/
 │
-├── audio/               # Local audio files (e.g. song1.mp3, demo.wav)
-│   └── .gitkeep
+├── audio/               # Local audio files (audio/song1.mp3)
+│   ├── .gitkeep
+│   └── song1.mp3
 │
 ├── songs/               # Lyric timing JSON configurations
-│   ├── demo.json
 │   └── song1.json
 │
 ├── src/                 # Application source code
 │   ├── __init__.py
 │   ├── config.py        # Aesthetics, speeds, paths
-│   ├── generate_demo.py # Synthetic audio & demo generator
 │   ├── keyboard.py      # Non-blocking input listener
 │   ├── lyrics.py        # Data parser, validator & typewriter calculations
 │   ├── main.py          # Entrypoint CLI & interactive menu
