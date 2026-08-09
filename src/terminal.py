@@ -144,7 +144,7 @@ class LyricsTerminalRenderer:
             main_content.append(hist_line.text + "\n\n", style=hist_style)
 
         # Active Line (Types in seamlessly below history stack)
-        main_content.append(current_lyric_text)
+        main_content.append_text(current_lyric_text)
         main_content.append("\n")
 
         aligned_body = Align.center(main_content, vertical="middle")
