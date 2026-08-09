@@ -43,34 +43,32 @@ class LyricsTerminalRenderer:
         term_height = self.console.height
         term_width = self.console.width
 
-        # Determine active, previous, and next lines
-        active_line: Optional[LyricLine] = None
-        active_idx = -1
-        prev_line: Optional[LyricLine] = None
-        next_line: Optional[LyricLine] = None
-
+        # Determine active line and past scrolling history (Spotify-style)
         total_lines = len(self.song.lyrics)
+        active_line: Optional[LyricLine] = None
+        past_history: List[LyricLine] = []
 
+        active_idx = -1
         for idx, line in enumerate(self.song.lyrics):
             if line.start <= elapsed_time <= line.end:
-                active_line = line
                 active_idx = idx
-                if idx > 0:
-                    prev_line = self.song.lyrics[idx - 1]
-                if idx < total_lines - 1:
-                    next_line = self.song.lyrics[idx + 1]
+                active_line = line
                 break
             elif elapsed_time < line.start:
-                # Before this line starts
                 active_idx = idx - 1
-                if idx > 0:
-                    prev_line = self.song.lyrics[idx - 1]
-                next_line = line
                 break
 
-        if active_line is None and elapsed_time > self.song.total_duration and total_lines > 0:
+        if active_idx == -1 and elapsed_time > self.song.total_duration and total_lines > 0:
             active_idx = total_lines - 1
-            prev_line = self.song.lyrics[-1]
+
+        if active_line is not None:
+            # Active line is typing; past history is lines preceding active_idx
+            start_hist = max(0, active_idx - 2)
+            past_history = self.song.lyrics[start_hist:active_idx]
+        elif active_idx >= 0:
+            # Between lines: last completed line becomes part of active history
+            start_hist = max(0, active_idx - 1)
+            past_history = self.song.lyrics[start_hist : active_idx + 1]
 
         # Calculate typewriter animation state for active line
         current_lyric_text = Text()
@@ -91,10 +89,6 @@ class LyricsTerminalRenderer:
                 current_lyric_text.append(full_text, style=THEME_LYRIC_DONE_COLOR)
         else:
             current_lyric_text.append("♪ ♪ ♪", style=THEME_LYRIC_SUBTLE_COLOR)
-
-        # Context lines formatting
-        prev_text = Text(prev_line.text if prev_line else "", style=THEME_LYRIC_SUBTLE_COLOR)
-        next_text = Text(next_line.text if next_line else "", style=THEME_LYRIC_SUBTLE_COLOR)
 
         # Build Title Header
         title_text = Text()
@@ -130,29 +124,28 @@ class LyricsTerminalRenderer:
         controls_text.append("[P] Pause/Resume   [R] Restart   [←/→] Seek 5s   [Q] Quit", style="dim cyan")
 
         # Calculate vertical padding for vertical centering
-        content_lines = 7  # Title, progress, prev, active, next, footer
+        max_history_lines = 2
+        content_lines = max_history_lines + 4  # Title, progress, 2 history lines, active, footer
         top_padding = max(1, (term_height - content_lines - 4) // 2)
 
         # Assemble layout grid
         main_content = Text()
         main_content.append("\n" * top_padding)
-        
-        # Upper Context (Previous Line)
-        if prev_line and active_line:
-            main_content.append(prev_line.text + "\n", style=THEME_LYRIC_SUBTLE_COLOR)
-            main_content.append("\n")
-        else:
+
+        # Render Past History Stack (up to 2 lines with scrolling gradient)
+        num_padding_needed = max_history_lines - len(past_history)
+        for _ in range(num_padding_needed):
             main_content.append("\n\n")
 
-        # Active Line (Typewriter)
-        main_content.append(current_lyric_text)
-        main_content.append("\n\n")
+        for idx, hist_line in enumerate(past_history):
+            # Gradient style: older line is darker, most recent past line is subtle white
+            is_most_recent = (idx == len(past_history) - 1)
+            hist_style = THEME_LYRIC_SUBTLE_COLOR if is_most_recent else "dim bright_black"
+            main_content.append(hist_line.text + "\n\n", style=hist_style)
 
-        # Lower Context (Next Line)
-        if next_line:
-            main_content.append(next_line.text + "\n", style=THEME_LYRIC_SUBTLE_COLOR)
-        else:
-            main_content.append("\n")
+        # Active Line (Types in seamlessly below history stack)
+        main_content.append(current_lyric_text)
+        main_content.append("\n")
 
         aligned_body = Align.center(main_content, vertical="middle")
 
