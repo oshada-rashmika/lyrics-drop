@@ -14,11 +14,11 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-from rich.console import Console
-from rich.panel import Panel
-from rich.prompt import Prompt
-from rich.table import Table
-from rich.live import Live
+from rich.console import Console  # type: ignore
+from rich.panel import Panel  # type: ignore
+from rich.prompt import Prompt  # type: ignore
+from rich.table import Table  # type: ignore
+from rich.live import Live  # type: ignore
 
 from src.config import SONGS_DIR, BASE_DIR
 from src.lyrics import load_song, SongData, LyricsValidationError

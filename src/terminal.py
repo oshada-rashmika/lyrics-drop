@@ -2,13 +2,13 @@
 Terminal interface renderer using Rich for TikTok-style centered typewriter lyrics.
 """
 from typing import Optional, List
-from rich.console import Console
-from rich.live import Live
-from rich.panel import Panel
-from rich.text import Text
-from rich.align import Align
-from rich.layout import Layout
-from rich.progress_bar import ProgressBar
+from rich.console import Console  # type: ignore
+from rich.live import Live  # type: ignore
+from rich.panel import Panel  # type: ignore
+from rich.text import Text  # type: ignore
+from rich.align import Align  # type: ignore
+from rich.layout import Layout  # type: ignore
+from rich.progress_bar import ProgressBar  # type: ignore
 
 from src.config import (
     THEME_TITLE_COLOR,
