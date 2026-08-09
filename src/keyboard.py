@@ -35,7 +35,7 @@ class NonBlockingKeyboard:
         """Sets terminal to raw non-canonical mode on Unix."""
         if not IS_WINDOWS:
             try:
-                self._old_settings = termios.tcgetattr(sys.stdin)
+                self._old_settings = termios.tcgetattr(sys.stdin.fileno())
                 tty.setcbreak(sys.stdin.fileno())
             except Exception:
                 pass
