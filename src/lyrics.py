@@ -130,9 +130,9 @@ def load_song(json_path: Path) -> SongData:
             )
 
         if start < prev_end - 0.001:
-            # Subtle warning or strict check for overlapping lines
-            pass
-
+            raise LyricsValidationError(
+                f"Lyric line #{idx + 1} ('{text}') starts before previous line ends ({prev_end:.3f}s)."
+            )
         prev_end = end
         parsed_lines.append(LyricLine(start=start, end=end, text=text))
 
